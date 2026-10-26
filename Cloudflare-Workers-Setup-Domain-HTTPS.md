@@ -8,6 +8,10 @@ and
 
 ## Steps
 
+0. **[developer]** Pre-check (documented caution): a custom domain cannot be
+   created on a hostname that already carries a conflicting CNAME DNS record,
+   or on a zone this account does not own. `brothertown-language.com`'s zone
+   is on this account; clear any pre-existing conflicting record first.
 1. **[developer]** Dashboard → the Worker → **Settings → Domains & Routes** →
    **Add → Custom domain** → `brothertown-language.com` → confirm. Cloudflare
    creates the DNS record automatically (the zone is on this account).
