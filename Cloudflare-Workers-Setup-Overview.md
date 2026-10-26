@@ -8,21 +8,31 @@ is historical context only — not used here.
 
 ## Dashboard navigation (read first)
 
-The dashboard's "Workers & Pages" surface is drifted on this account:
-the sidebar shows **no such option**, and the docs' own deep link
-(`dash.cloudflare.com/?to=/:account/workers-and-pages`) does not work
-(both observed 2026-10-26; Cloudflare's combined dashboard navigation
-rolled 2026-10-12 and the docs' navigation strings predate it). So this
-runbook's primary routes are **label-independent**: wrangler CLI commands
-and `wrangler.jsonc` config keys — no dashboard navigation required to
-set up or deploy. Where a step does need the dashboard, it is marked as
-such; if a screen label you see differs from the runbook's doc-stated
-label, that is a fact to fix under the maintenance rule: record what the
-screen shows, then edit the page here against it.
+Observed on this account, 2026-10-26: the login carries **multiple accounts**;
+the sidebar shows **no "Workers & Pages" option**; the docs' own deep link
+(`dash.cloudflare.com/?to=/:account/workers-and-pages`) **does not work**.
+Cloudflare's combined dashboard navigation rolled 2026-10-12 and the docs'
+nav strings date before it.
+
+So this runbook is **dashboard-only and label-recorded**: every step is a
+click, the tracked build script runs inside Cloudflare's build system (never
+in a terminal), and the verification probes (curl, dig) are agent-run, not
+yours. Where the runbook names a screen label (from the docs, dated), treat
+it as the expected label: if your screen's words differ, your screen is the
+fact of record — apply the maintenance rule ([[Cloudflare Runbook Facts
+Log]]) and note the observed label for the runbook's next edit.
+
+### Step zero: account
+
+1. **[developer]** You are under one login with multiple accounts. Identify
+   the account whose zone carries `brothertown-language.com` and switch to
+   it — the account switcher lives on the dashboard's top bar next to the
+   account name. Everything after this step happens on that account.
 
 ## Prerequisites
 
-1. Cloudflare account — [developer] verified.
+1. Cloudflare account — [developer] verified; the domain's zone account
+   identified (step zero above).
 2. Domain `brothertown-language.com` registered, DNS zone on Cloudflare —
    [developer] verified (dig 2026-10-25).
 3. In the repo: `wrangler.jsonc`, `build.sh`, `ZOLA_VERSION` tracking and
@@ -31,9 +41,24 @@ screen shows, then edit the page here against it.
 
 ## Executor marks used throughout
 
-- **[developer]** — dashboard/account steps.
-- **[agent]** — `curl`, `dig`, build reproduction; no Cloudflare-side operation
-  without explicit instruction.
+- **[developer]** — dashboard/account steps: clicks only; no terminal.
+- **[agent]** — verification probes (curl, dig, build reproduction); no
+  Cloudflare-side operation without explicit instruction.
+
+## Blast radius
+
+What this runbook's procedures create and touch, each reversible via
+[[Cloudflare Workers Setup Rollback Teardown]]:
+
+- the assets-only Worker application (created on connect; deleted from the
+  dashboard);
+- the `workers.dev` hostname serving (enabled by default; disabled from the
+  dashboard per the domain page);
+- the auto-created DNS record for `brothertown-language.com` on the zone
+  account (created on domain attach; removed at teardown, checked
+  step-by-step);
+- the per-hostname Advanced Certificate (issued automatically; removed
+  manually under SSL/TLS → Edge Certificates at teardown — not auto-deleted).
 
 Rollback and teardown exist for everything that follows; if anything goes
 wrong, go to [[Cloudflare Workers Setup Rollback Teardown]].
