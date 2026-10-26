@@ -14,11 +14,19 @@ plus the [wrangler configuration reference](https://developers.cloudflare.com/wo
 2. **[developer]** Production branch: `main`.
 3. **[developer]** Build command: `./build.sh` — the tracked script downloads
    the pinned Zola (`ZOLA_VERSION`) from GitHub releases and builds into
-   `public/`. The build image does not preinstall Zola; it has curl/unzip, so
-   the download-and-build script is the current-docs-supported way.
+   `public/`. The build image does not preinstall Zola, offers **no Zola
+   version-override hook** (its version-override variables and version-file
+   hooks cover only its preinstalled toolchain), and has curl/unzip
+   preinstalled — the download-and-build script is the current-docs-supported
+   way to control the Zola version, not a sibling-era carryover.
    (Node on the image: 24.21.0 default at 2026-10-26.)
 4. **[developer]** Deploy command: default `npx wrangler deploy`. Save.
-5. **[developer]** Confirm `wrangler.jsonc` (tracked in the repo, from issue
+5. **[developer]** Preview behavior: builds from non-production branches
+   produce preview deployments; their URLs are posted as PR comments and
+   carry a `X-Robots-Tag: noindex` response header (search engines skip
+   them). Custom-domain preview URLs are protected instead via Cloudflare
+   Access — out of scope here.
+6. **[developer]** Confirm `wrangler.jsonc` (tracked in the repo, from issue
    #1) is the assets-only shape:
 
    ```jsonc
@@ -29,7 +37,7 @@ plus the [wrangler configuration reference](https://developers.cloudflare.com/wo
    }
    ```
 
-6. **[agent]** Verify locally: run `./build.sh`, check `public/` builds and
+7. **[agent]** Verify locally: run `./build.sh`, check `public/` builds and
    `public/404.html` exists.
 
 ## Version currency
