@@ -25,8 +25,13 @@ and
 
 ## Verify HTTPS
 
-Certificates (Advanced Certificate per hostname, not Universal SSL) are issued
-automatically; issuance takes a few minutes — just re-run the probe.
+Workers custom domains provision per-hostname **Advanced Certificates** (not
+Universal SSL certificates — those cover only apex + first-level
+subdomains), with **no Advanced Certificate Manager subscription required**.
+Because Cloudflare is the authoritative DNS, the DNS record and the
+certificate are issued automatically on attach. No issuance-time SLA is
+published in the current docs, so treat timing empirically: the gate outcome
+decides — re-run the probe, retry until green or escalate.
 
 - **[agent]** `curl -sv https://brothertown-language.com/ -o /dev/null` — TLS
   handshake with a Cloudflare cert for the hostname, HTTP 200.
