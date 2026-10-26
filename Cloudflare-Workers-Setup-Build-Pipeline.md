@@ -52,7 +52,8 @@ beforehand, so configure exactly as above.)
 2. **[developer]** Select **Settings** and then **Builds**.
 3. **[developer]** Select **Connect** and follow the prompts to connect the
    repository and configure the build settings above.
-4. Push a commit to the repository to trigger a build and deploy.
+4. **[developer]** Push a commit to the repository to trigger a build and
+   deploy.
    (To manage this connection later: **Settings > Builds** >
    **Git Repository** > **Manage**.)
 
