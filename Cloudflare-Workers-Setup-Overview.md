@@ -8,14 +8,17 @@ is historical context only — not used here.
 
 ## Dashboard navigation (read first)
 
-Dashboard sidebar labels vary with Cloudflare's rolling dashboard redesign —
-this account's dashboard shows **no "Workers & Pages" sidebar option**
-(observed 2026-10-26). The navigation steps in the runbook therefore lead
-with the docs' own deep links (`https://dash.cloudflare.com/?to=/:account/…`)
-— they land on the target page regardless of what the sidebar calls it. If a
-button on the landed page differs from the runbook's label, that is a fact
-to fix under the maintenance rule: record what the screen shows, then edit
-the page here against it.
+The dashboard's "Workers & Pages" surface is drifted on this account:
+the sidebar shows **no such option**, and the docs' own deep link
+(`dash.cloudflare.com/?to=/:account/workers-and-pages`) does not work
+(both observed 2026-10-26; Cloudflare's combined dashboard navigation
+rolled 2026-10-12 and the docs' navigation strings predate it). So this
+runbook's primary routes are **label-independent**: wrangler CLI commands
+and `wrangler.jsonc` config keys — no dashboard navigation required to
+set up or deploy. Where a step does need the dashboard, it is marked as
+such; if a screen label you see differs from the runbook's doc-stated
+label, that is a fact to fix under the maintenance rule: record what the
+screen shows, then edit the page here against it.
 
 ## Prerequisites
 
