@@ -8,7 +8,13 @@ and
 ## Rollback
 
 - **[developer]** Dashboard → **Deployments** → pick a previous version →
-  **Rollback**. Instant; covers the 100 most recent versions.
+  **Rollback**. Instant; covers the 100 most recent versions. A rollback
+  creates a new deployment that becomes active across all routes/domains.
+- **Promotion policy (choose once, per deploy pipeline):** plain
+  `wrangler deploy` publishes a new version and promotes it to 100% of
+  traffic immediately. `wrangler versions upload` instead saves a version
+  **without** promoting it — use it if builds should save versions for later
+  manual promotion rather than auto-deploying on every push.
 - **[agent]** Confirm: `curl -s https://brothertown-language.com/` shows the
   previous content.
 
