@@ -20,7 +20,9 @@ and
 
 ## Teardown (full removal), in order
 
-1. **[developer]** Settings → Build → disconnect the Git integration.
+1. **[developer]** On the **Workers & Pages** page, select the Worker →
+   **Settings** → **Builds** → **Disconnect** (per the Builds docs,
+   2026-10-15).
 2. **[developer]** Settings → Domains & Routes → delete the custom domain
    (and `www`, if attached).
 3. **[developer]** Zone DNS table: delete any record left behind by the attach
