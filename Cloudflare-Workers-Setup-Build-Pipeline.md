@@ -68,6 +68,19 @@ beforehand.)
    Assets-only requires no Worker script and no binding. (The `"name"` here
    is also what the build-match caution above checks against.)
 
+## Connect an existing project to the repository (alternate entry — project already exists)
+
+Per the Builds docs (2026-10-15) — same page, second flow:
+
+1. **[developer]** Open the existing Worker/project.
+2. **[developer]** Select **Settings** and then **Builds**.
+3. **[developer]** Select **Connect** and follow the prompts to connect the
+   repository and configure the build settings above (same fields: production
+   branch, build command, deploy command). Manage the connection later
+   under **Settings > Builds** > **Git Repository** > **Manage**.
+4. **[developer]** Push a commit to the repository (your normal git flow) to
+   trigger a build and deploy.
+
 ## What the branches build
 
 Production-branch (`main`) builds create a new version under **Version
