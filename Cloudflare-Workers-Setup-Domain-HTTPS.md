@@ -12,8 +12,9 @@ and
    created on a hostname that already carries a conflicting CNAME DNS record,
    or on a zone this account does not own. `brothertown-language.com`'s zone
    is on this account; clear any pre-existing conflicting record first.
-1. **[developer]** Dashboard → the Worker → **Settings → Domains & Routes** →
-   **Add → Custom domain** → `brothertown-language.com` → confirm. Cloudflare
+1. **[developer]** Open the Worker (from the Workers & Pages area — direct
+   link in the overview's navigation note) → **Settings → Domains & Routes**
+   → **Add → Custom domain** → `brothertown-language.com` → confirm. Cloudflare
    creates the DNS record automatically (the zone is on this account).
 2. **[developer]** www: exact hostname only — the apex does not cover `www`.
    If `www` should work too, repeat step 1 for `www.brothertown-language.com`

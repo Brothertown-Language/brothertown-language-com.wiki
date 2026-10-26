@@ -13,8 +13,10 @@ Set up once, after the overview prerequisites
 
 ## Create the Worker from the repository (cold start)
 
-1. **[developer]** In the Cloudflare dashboard, go to the **Workers & Pages**
-   page.
+1. **[developer]** Open the Workers & Pages area — direct link:
+   [dash.cloudflare.com/?to=/:account/workers-and-pages](https://dash.cloudflare.com/?to=/:account/workers-and-pages)
+   (the docs' own deep link; the sidebar label may differ — see the overview's
+   navigation note).
 2. **[developer]** Select **Create application**.
 3. **[developer]** Select **GitHub**.
 4. **[developer]** If prompted, authenticate with your Git provider. The app

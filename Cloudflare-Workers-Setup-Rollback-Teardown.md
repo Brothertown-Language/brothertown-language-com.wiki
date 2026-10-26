@@ -20,8 +20,10 @@ and
 
 ## Teardown (full removal), in order
 
-1. **[developer]** On the **Workers & Pages** page, select the Worker →
-   **Settings** → **Builds** → **Disconnect** (per the Builds docs,
+1. **[developer]** Open the Workers & Pages area (direct link:
+   [dash.cloudflare.com/?to=/:account/workers-and-pages](https://dash.cloudflare.com/?to=/:account/workers-and-pages)
+   — sidebar labels vary, see the overview's navigation note) → select the
+   Worker → **Settings** → **Builds** → **Disconnect** (per the Builds docs,
    2026-10-15).
 2. **[developer]** Settings → Domains & Routes → delete the custom domain
    (and `www`, if attached).
