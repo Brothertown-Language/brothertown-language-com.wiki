@@ -79,21 +79,23 @@ beforehand.)
    build succeeds.
 
 8. **[developer]** Set the preview trigger's **`SITE_BASE_URL` environment
-   variable** to the branch's preview URL (e.g.
-   `https://<branch-name-with-hyphens>.brothertown-language.com`).
-   `base_url` bakes absolute production URLs into everything template-
-   generated — stylesheets, scripts, nav, facet/byline/card links, canonical,
-   feeds — so a preview built without this serves HTML whose assets and links
-   point at production (observed on PR #19/#20 previews, 2026-10-27: the
-   stylesheet came from production, the PR's new CSS rules were absent, the
-   floated image rendered unstyled full-width, and every link navigated off
-   the preview; site-hosted files not yet merged 404). `build.sh` builds with
-   `--base-url "$SITE_BASE_URL"` when the variable is set — the repo's
-   recorded domain-aware lever (no platform deployment-URL variable exists;
-   in-repo record `docs/cloudflare-facts.md` F-16, verified 2026-10-27). Set
-   the variable on the trigger's environment variables — the preview
-   hostname is stable per branch, so the value is set once per branch at
-   preview creation.
+   variable to `relative`** (one-time value, stable across all branches and
+   future branches — no per-branch values; branch hostnames vary, so a
+   per-branch absolute URL is not a stable mechanism). `build.sh` then builds
+   domain-neutral (`zola build --base-url /` — accepted by the pinned Zola
+   0.23.6 and root-relativizing every template-generated URL: assets, nav,
+   facets, cards, canonical), so any preview hostname serves the branch
+   correctly with zero production-absolute links. Without it, `base_url`
+   bakes absolute production URLs into everything template-generated —
+   stylesheets, scripts, nav, facet/byline/card links, canonical, feeds —
+   and the preview loads the production site's stylesheet (PR CSS rules
+   absent, floated image unstyled full-width, every link navigating off the
+   preview; content not yet merged 404s — observed on the PR #19/#20
+   previews, 2026-10-27). Preview trade to note in review: with `relative`
+   that build's generated feeds/sitemap emit root-relative URLs;
+   production builds run with the variable unset (or absolute) and stay
+   base_url-of-record correct. Lever record: `docs/cloudflare-facts.md`
+   F-16; site-relative SOP: `docs/sop-site-setup.md` Content rules.
 
 9. **[agent]** Confirm `wrangler.jsonc` (tracked in the repo, from issue #1)
    is the assets-only shape:
