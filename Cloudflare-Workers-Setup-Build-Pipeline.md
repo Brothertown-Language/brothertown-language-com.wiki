@@ -36,9 +36,9 @@ build system, not by you.
      pinned Zola (`ZOLA_VERSION`) from GitHub releases and builds into
      `public/`. The build system's image does not preinstall Zola and offers
      no Zola version-override hook, so the pin + download script is the
-     supported way to control the version. (Node on the image: 24.21.0
-     default / 22.23.2 preinstalled, per the build-image page's
-     2026-10-24 state.)
+     supported way to control the version. (Node on the image: 24.22.1
+     default / 22.23.4 preinstalled, per the build-image page's 2026-10-26
+     state.)
    - **Deploy command**: the default, `npx wrangler deploy` (executed by
      Cloudflare's build system — not by you).
 6. **[developer]** Select **Save and Deploy**. The first build kicks off;
@@ -97,8 +97,8 @@ as pull-request comments, and workers.dev-form preview URLs carry a
 Keep `ZOLA_VERSION` and `compatibility_date` current: re-check the latest
 values (npm `dist-tags` for wrangler; the GitHub releases API for Zola; the
 build-image docs for Node) at each runbook touch, and update through a normal
-PR. At authoring: Zola 0.23.6 (2026-09-12), wrangler 4.152.0
-(fetched 2026-10-26).
+PR. At authoring: Zola 0.23.6 (2026-09-12), wrangler 4.153.0
+(checked 2026-10-26).
 
 Next: [[Cloudflare Workers Setup Domain HTTPS]] ·
 undo: [[Cloudflare Workers Setup Rollback Teardown]] ·
