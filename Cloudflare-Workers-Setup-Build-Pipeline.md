@@ -6,7 +6,7 @@ selection). Sources:
 [Builds](https://developers.cloudflare.com/workers/ci-cd/builds/) (2026-10-15),
 [Git integration](https://developers.cloudflare.com/workers/ci-cd/builds/git-integration/)
 (2026-10-01), [Build image](https://developers.cloudflare.com/workers/ci-cd/builds/build-image/)
-(2026-10-24), [wrangler configuration](https://developers.cloudflare.com/workers/wrangler/configuration/)
+(2026-10-26), [wrangler configuration](https://developers.cloudflare.com/workers/wrangler/configuration/)
 (2026-10-20).
 
 All steps are clicks on the correct account (overview step zero). No
