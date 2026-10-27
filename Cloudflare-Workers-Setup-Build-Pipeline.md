@@ -52,21 +52,48 @@ build fails. (When a repo has no Wrangler config, Cloudflare runs autoconfig
 and opens a PR to add one; this repo carries its config from issue #1
 beforehand.)
 
-## Confirm the deployment unit
+## Preview build configuration (step 7 — required; the production setting does not propagate)
 
-7. **[agent]** Confirm `wrangler.jsonc` (tracked in the repo, from issue #1)
+7. **[developer]** Set the **preview** trigger's build command. The
+   production-branch build configuration (step 5) does **not** carry over to
+   the auto-created preview configuration: observed 2026-10-27 (PR #19 build
+   runs `43b811c1` / `65e0043e` — build logs read via the ops surface), the
+   preview trigger carried an **empty build command** and deploy command
+   `npx wrangler preview`, so no Zola ran, `public/` was never built, and
+   the deploy failed
+   (`ERROR: The directory specified by the "assets.directory" field in
+   your configuration file does not exist: /opt/buildhome/repo/public`).
+   Fix: under the project's **Settings → Builds** (per the Builds
+   configuration docs' manage path — **Git Repository → Manage**; same
+   label-drift discovery rule as step 1), set for the preview configuration:
+   - **Build command**: `./build.sh` — same reasons as step 5.
+   - **Deploy command**: `npx wrangler preview` (required for PR previews —
+     the production `npx wrangler deploy` promotes to Active Deployment and
+     is not the preview command; wrangler 4.153.0 additionally requires a
+     `previews` block in `wrangler.jsonc`, which the repo carries).
+   After a successful preview build, the preview URL is a workers.dev
+   version URL of the form
+   `https://<version-prefix>-brothertown-language-com.muksihs.workers.dev`
+   (account subdomain observed 2026-10-27). A failed preview build mints
+   nothing — no preview URL exists on the dashboard run row until a preview
+   build succeeds.
+
+8. **[agent]** Confirm `wrangler.jsonc` (tracked in the repo, from issue #1)
    is the assets-only shape:
 
    ```jsonc
    {
      "name": "brothertown-language-com",
      "compatibility_date": "2026-10-26",
+     "previews": {},
      "assets": { "directory": "./public", "not_found_handling": "404-page" }
    }
    ```
 
-   Assets-only requires no Worker script and no binding. (The `"name"` here
-   is also what the build-match caution above checks against.)
+   The empty `previews: {}` block is required for `npx wrangler preview`
+   (wrangler 4.153.0: `ERROR: Your Wrangler configuration is missing a
+   previews block…`; top-level settings stay put). The `"name"` here is
+   also what the build-match caution above checks against.
 
 ## Connect an existing project to the repository (alternate entry — project already exists)
 
@@ -88,9 +115,14 @@ History**; with the default deploy command, that version is promoted to the
 Active Deployment immediately. Non-production-branch builds create or update
 a **Preview** — the Preview URL appears in the **Previews** section of the
 project; on GitHub, the build status and the Preview URL post automatically
-as pull-request comments, and workers.dev-form preview URLs carry a
-`X-Robots-Tag: noindex` response header. Build status and logs: the
-**Deployments** tab → **View build history**.
+as pull-request comments (docs, 2026-10-15; **not yet observed on this
+project** — PR #19's preview builds failed before any version upload, and
+the GitHub App posted no comments; re-verify against the first successful
+preview build). Successful preview deployments mint workers.dev version
+URLs (`https://<version-prefix>-brothertown-language-com.muksihs.workers.dev`,
+observed form 2026-10-27; failed builds mint none). workers.dev-form
+preview URLs carry a `X-Robots-Tag: noindex` response header. Build status
+and logs: the **Deployments** tab → **View build history**.
 
 ## Version currency
 
