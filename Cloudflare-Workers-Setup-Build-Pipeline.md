@@ -78,7 +78,24 @@ beforehand.)
    nothing — no preview URL exists on the dashboard run row until a preview
    build succeeds.
 
-8. **[agent]** Confirm `wrangler.jsonc` (tracked in the repo, from issue #1)
+8. **[developer]** Set the preview trigger's **`SITE_BASE_URL` environment
+   variable** to the branch's preview URL (e.g.
+   `https://<branch-name-with-hyphens>.brothertown-language.com`).
+   `base_url` bakes absolute production URLs into everything template-
+   generated — stylesheets, scripts, nav, facet/byline/card links, canonical,
+   feeds — so a preview built without this serves HTML whose assets and links
+   point at production (observed on PR #19/#20 previews, 2026-10-27: the
+   stylesheet came from production, the PR's new CSS rules were absent, the
+   floated image rendered unstyled full-width, and every link navigated off
+   the preview; site-hosted files not yet merged 404). `build.sh` builds with
+   `--base-url "$SITE_BASE_URL"` when the variable is set — the repo's
+   recorded domain-aware lever (no platform deployment-URL variable exists;
+   in-repo record `docs/cloudflare-facts.md` F-16, verified 2026-10-27). Set
+   the variable on the trigger's environment variables — the preview
+   hostname is stable per branch, so the value is set once per branch at
+   preview creation.
+
+9. **[agent]** Confirm `wrangler.jsonc` (tracked in the repo, from issue #1)
    is the assets-only shape:
 
    ```jsonc
